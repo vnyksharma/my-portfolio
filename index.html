@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Vinayak Sharma - Engineering student, programmer and technology enthusiast.">
+
+<title>Vinayak Sharma | Developer Portfolio</title>
+
+<style>
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+:root {
+    --bg: #080b18;
+    --card: rgba(255,255,255,0.045);
+    --text: #f4f5ff;
+    --muted: #a5abc3;
+    --purple: #a855f7;
+    --blue: #6366f1;
+    --cyan: #22d3ee;
+    --gradient: linear-gradient(110deg, #a855f7, #6366f1, #22d3ee);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* =========================
+   BACKGROUND EFFECTS
+========================= */
+
+.background-glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-one {
+    background: #9333ea;
+    top: -150px;
+    left: -150px;
+}
+
+.glow-two {
+    background: #2563eb;
+    top: 500px;
+    right: -200px;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,11,24,0.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+nav {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: 90px 0;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    padding: 8px 16px;
+    border: 1px solid rgba(34,211,238,0.25);
+    border-radius: 50px;
+    color: #67e8f9;
+    font-size: 13px;
+    background: rgba(34,211,238,0.07);
+    margin-bottom: 30px;
+}
+
+.dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    background: #22d3ee;
+    box-shadow: 0 0 12px #22d3ee;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7.5vw, 85px);
+    line-height: 1.13;
+    font-weight: 800;
+    letter-spacing: -3px;
+    max-width: 850px;
+}
+
+.gradient-text {
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    color: #c4c7da;
+    font-size: clamp(19px, 3vw, 27px);
+    font-weight: 500;
+    margin-top: 20px;
+}
+
+.hero-description {
+    max-width: 650px;
+    color: var(--muted);
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.btn-primary {
+    padding: 13px 25px;
+    border-radius: 9px;
+    background: var(--gradient);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 5px 25px rgba(99,102,241,0.25);
+    transition: 0.3s;
+}
+
+.btn-secondary {
+    padding: 13px 25px;
+    border-radius: 9px;
+    border: 1px solid rgba(255,255,255,0.18);
+    color: white;
+    transition: 0.3s;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(168,85,247,0.3);
+}
+
+/* =========================
+   SECTION COMMON STYLES
+========================= */
+
+section {
+    padding: 95px 0;
+    scroll-margin-top: 75px;
+}
+
+.section-label {
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(30px, 5vw, 43px);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: var(--muted);
+    margin-bottom: 40px;
+}
+
+/* =========================
+   GLASS CARDS
+========================= */
+
+.glass-card {
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.075),
+        rgba(255,255,255,0.018)
+    );
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 18px;
+    padding: 32px;
+    backdrop-filter: blur(15px);
+    transition: 0.35s;
+}
+
+.glass-card:hover {
+    border-color: rgba(168,85,247,0.55);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(99,102,241,0.10);
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+}
+
+.about-card p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.about-highlight {
+    color: white;
+    font-weight: 600;
+}
+
+.education-card {
+    border-left: 3px solid transparent;
+    border-image: var(--gradient) 1;
+}
+
+.education-card h3 {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.education-card p {
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.education-card strong {
+    color: white;
+}
+
+/* =========================
+   SKILLS SECTION
+========================= */
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill {
+    padding: 13px 22px;
+    background: rgba(99,102,241,0.09);
+    border: 1px solid rgba(99,102,241,0.25);
+    color: #c4b5fd;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    background: linear-gradient(110deg, #9333ea, #4f46e5);
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px rgba(147,51,234,0.25);
+}
+
+/* =========================
+   PROJECTS SECTION
+========================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    height: 3px;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: var(--gradient);
+}
+
+.project-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        rgba(168,85,247,0.2),
+        rgba(34,211,238,0.12)
+    );
+    margin-bottom: 22px;
+}
+
+.project-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.project-tech span {
+    padding: 5px 10px;
+    background: rgba(34,211,238,0.08);
+    border: 1px solid rgba(34,211,238,0.15);
+    color: #67e8f9;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact-card {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(168,85,247,0.17),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(99,102,241,0.12),
+            rgba(34,211,238,0.05)
+        );
+    border: 1px solid rgba(168,85,247,0.25);
+    border-radius: 22px;
+    padding: 65px 25px;
+}
+
+.contact-card h3 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    max-width: 550px;
+    margin: 0 auto 28px;
+}
+
+.email-link {
+    display: inline-block;
+    color: #67e8f9;
+    font-weight: 700;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+    transition: 0.3s;
+}
+
+.email-link:hover {
+    color: #c4b5fd;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 28px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer span {
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 700;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero > * {
+    animation: fadeUp 0.8s ease both;
+}
+
+.hero > *:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.hero > *:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.hero > *:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.hero > *:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 750px) {
+
+    .container {
+        width: 90%;
+    }
+
+    nav {
+        height: auto;
+        min-height: 75px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 0;
+    }
+
+    .nav-links {
+        gap: 17px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 70px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .about-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .glass-card {
+        padding: 24px;
+    }
+
+    .contact-card {
+        padding: 45px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<!-- NAVIGATION -->
+
+<header>
+    <nav class="container">
+
+
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero container">
+
+    <div class="availability">
+        <span class="dot"></span>
+        Electrical and Computer Engineering Student
+    </div>
+
+    <h1>
+        Hi, I'm <br>
+        <span class="gradient-text">Vinayak Sharma.</span>
+    </h1>
+
+    <h2>
+        Engineering Ideas Into Reality.
+    </h2>
+
+    <p class="hero-description">
+        I'm a second-year EACE student at MITS Gwalior,
+        passionate about programming, embedded systems,
+        artificial intelligence and innovative technology.
+        I love exploring ideas and turning them into practical projects.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#projects" class="btn-primary">
+            Explore My Work →
+        </a>
+
+        <a href="#contact" class="btn-secondary">
+            Let's Connect
+        </a>
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+    <div class="container">
+
+        <div class="section-label">01 / Introduction</div>
+
+        <h2 class="section-title">
+            About <span class="gradient-text">Me</span>
+        </h2>
+
+        <p class="section-description">
+            A little about my background and education.
+        </p>
+
+        <div class="about-grid">
+
+            <div class="glass-card about-card">
+
+                <h3>Who Am I?</h3>
+
+                <br>
+
+                <p>
+                    I'm <span class="about-highlight">Vinayak Sharma</span>,
+                    an Electrical and Computer Engineering student
+                    at Madhav Institute of Technology and Science,
+                    Gwalior.
+                </p>
+
+                <p>
+                    I'm interested in software development, problem
+                    solving, embedded systems and the combination
+                    of hardware with intelligent software.
+                </p>
+
+                <p>
+                    I believe in continuous learning and developing
+                    practical solutions through technology.
+                </p>
+
+            </div>
+
+            <div class="glass-card education-card">
+
+                <h3>🎓 Education</h3>
+
+                <p><strong>Institute</strong></p>
+                <p>MITS Gwalior</p>
+
+                <br>
+
+                <p><strong>Branch</strong></p>
+                <p>Electrical and Computer Engineering (EACE)</p>
+
+                <br>
+
+                <p><strong>Academic Year</strong></p>
+                <p>Second Year</p>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- SKILLS SECTION -->
+
+<section id="skills">
+    <div class="container">
+
+        <div class="section-label">02 / Expertise</div>
+
+        <h2 class="section-title">
+            Technical <span class="gradient-text">Skills</span>
+        </h2>
+
+        <p class="section-description">
+            Technologies and tools I'm learning and working with.
+        </p>
+
+        <div class="skills-grid">
+
+            <div class="skill">C++</div>
+            <div class="skill">Python</div>
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">Git</div>
+            <div class="skill">GitHub</div>
+            <div class="skill">Data Structures</div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects">
+    <div class="container">
+
+        <div class="section-label">03 / Portfolio</div>
+
+        <h2 class="section-title">
+            Featured <span class="gradient-text">Projects</span>
+        </h2>
+
+        <p class="section-description">
+            Practical ideas, engineering and technology.
+        </p>
+
+        <div class="projects-grid">
+
+            <div class="glass-card project-card">
+
+                <div class="project-icon">🤖</div>
+
+                <h3>MotorAI</h3>
+
+                <p>
+                    An AI-based induction motor monitoring system
+                    designed to track winding temperature and
+                    forecast potential overheating using
+                    machine learning.
+                </p>
+
+                <div class="project-tech">
+                    <span>Python</span>
+                    <span>Machine Learning</span>
+                    <span>IoT</span>
+                </div>
+
+            </div>
+
+
+            <div class="glass-card project-card">
+
+                <div class="project-icon">💡</div>
+
+                <h3>Smart Street Light System</h3>
+
+                <p>
+                    An IoT-based automated lighting system using
+                    Raspberry Pi Pico W, LDR and PIR sensors
+                    to control lights according to surrounding
+                    brightness and human movement.
+                </p>
+
+                <div class="project-tech">
+                    <span>Raspberry Pi Pico W</span>
+                    <span>MicroPython</span>
+                    <span>Blynk IoT</span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+    <div class="container">
+
+        <div class="section-label">04 / Contact</div>
+
+        <h2 class="section-title">
+            Let's <span class="gradient-text">Connect</span>
+        </h2>
+
+        <p class="section-description">
+            Have an idea or want to collaborate? Feel free to reach out.
+        </p>
+
+        <div class="contact-card">
+
+            <h3>Let's Build Something Great.</h3>
+
+            <p>
+                I'm always open to learning, collaboration,
+                networking and exploring new opportunities.
+                Let's connect and share ideas.
+            </p>
+
+            <a href="mailto:25ec1vi70@mitsgwl.ac.in"
+               class="btn-primary">
+                Say Hello →
+            </a>
+
+            <br><br>
+
+            <a href="mailto:25ec1vi70@mitsgwl.ac.in"
+               class="email-link">
+                25ec1vi70@mitsgwl.ac.in
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+        Designed & Built by <span>Vinayak Sharma</span>
+        <br>
+        © 2026 All Rights Reserved.
+    </div>
+</footer>
+
+</body>
+</html>
